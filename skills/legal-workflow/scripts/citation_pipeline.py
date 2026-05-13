@@ -20,7 +20,7 @@ from typing import Dict, List
 
 
 def http_get_json(url: str, timeout: int = 30) -> Dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "legal-thesis-ideation/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "legal-workflow/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8", errors="ignore"))
 
@@ -66,7 +66,7 @@ def doi_to_bibtex(doi: str) -> str:
         url,
         headers={
             "Accept": "application/x-bibtex",
-            "User-Agent": "legal-thesis-ideation/1.0",
+            "User-Agent": "legal-workflow/1.0",
         },
     ).strip()
     # 兼容部分来源的 @data
